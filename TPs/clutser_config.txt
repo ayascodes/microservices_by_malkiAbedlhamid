@@ -1,0 +1,14 @@
+KubeAdm cluster with 1 masternode and two worker nodes 
+
+for all Vms: 
+   user: ubuntu
+   password: aaa
+
+
+
+masterode --> 192.168.3.50
+worker1 -->192.168.3.60
+worker2 -->192.168.3.61
+
+
+worker3--> 192.168.3.62  (not affected to the cluster)

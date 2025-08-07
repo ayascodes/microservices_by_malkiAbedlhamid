@@ -1,0 +1,51 @@
+version: '3.9'
+services:
+  eureka-server:
+    image: registry-image
+    ports:
+      - 8887:8888
+
+  gateway-service:
+    image: gateway-image
+    depends_on:
+      - eureka-server
+    ports:
+      - 7777:7777
+    environment:
+      profile: "default"
+      eureka.client.serviceUrl.defaultZone: "http://eureka-server:8888/eureka"
+
+
+  ms-patient-service:
+    build: /ms-patient/
+    image: ms-patient-image
+    depends_on:
+      - eureka-server
+      - gateway-service
+    environment:
+      profile: "default"
+      eureka.client.serviceUrl.defaultZone: "http://eureka-server:8888/eureka"
+
+
+  ms-ordonnance-service:
+    build: /ms-ordonnance/
+    image: ms-ordonnance-image
+    depends_on:
+      - eureka-server
+      - gateway-service
+    environment:
+      profile: "default"
+      eureka.client.serviceUrl.defaultZone: "http://eureka-server:8888/eureka"
+
+
+  ms-remboursement-service:
+    build: /ms-remboursement/
+    image: ms-remboursement-image
+    depends_on:
+      - eureka-server
+      - gateway-service
+    environment:
+      profile: "default"
+      eureka.client.serviceUrl.defaultZone: "http://eureka-server:8888/eureka"
+
+

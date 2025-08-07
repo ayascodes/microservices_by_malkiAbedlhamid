@@ -1,0 +1,5 @@
+Decomposition des microservices : https://www.youtube.com/watch?v=kqN43nheg9s
+-----------------------------------------------------------------------------
+Discovery : https://youtu.be/xZyJ6rECJ74
+-----------------------------------------------------------------------------
+CQRS : https://www.youtube.com/watch?v=hNtTJKPKWKQ&list=PLqdV9EwDaRBepLVRulJK_AMWlPdSOwnLu
